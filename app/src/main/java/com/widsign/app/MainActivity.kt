@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.appwidget.updateAll
+import kotlinx.coroutines.launch
 import coil.compose.AsyncImage
 
 private val Ink = Color(0xFF171717)
@@ -52,6 +53,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun WidsignScreen() {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
     val prefs = remember { context.getSharedPreferences("widsign", Context.MODE_PRIVATE) }
     var design by remember { mutableIntStateOf(prefs.getInt("design", 0)) }
     var gameName by remember { mutableStateOf(prefs.getString("name", "") ?: "") }
@@ -161,7 +163,9 @@ fun WidsignScreen() {
                             .putString("cover", cover)
                             .apply()
                         saved = true
-                        GameWidget().updateAll(context)
+                        coroutineScope.launch {
+                            GameWidget().updateAll(context)
+                        }
                     },
                     modifier = Modifier.fillMaxWidth().height(56.dp),
                     shape = RoundedCornerShape(20.dp),

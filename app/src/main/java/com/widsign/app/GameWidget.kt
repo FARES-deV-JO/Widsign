@@ -1,24 +1,22 @@
 package com.widsign.app
 
 import android.content.Context
-import android.net.Uri
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.Image
-import androidx.glance.ImageProvider
 import androidx.glance.action.clickable
 import androidx.glance.action.actionStartActivity
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.provideContent
+import androidx.glance.appwidget.cornerRadius
 import androidx.glance.background
 import androidx.glance.layout.*
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import androidx.glance.unit.dp
-import androidx.glance.unit.sp
 
 class GameWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
@@ -26,7 +24,6 @@ class GameWidget : GlanceAppWidget() {
         val name = prefs.getString("name", "اسم اللعبة") ?: "اسم اللعبة"
         val region = prefs.getString("region", "المنطقة الحالية") ?: "المنطقة الحالية"
         val progress = prefs.getInt("progress", 0)
-        val cover = prefs.getString("cover", "") ?: ""
         val design = prefs.getInt("design", 0)
 
         provideContent {
@@ -45,18 +42,10 @@ class GameWidget : GlanceAppWidget() {
                     Text(region, style = TextStyle(color = ColorProvider(Color(0xFF777777)), fontSize = 12.sp))
                 }
                 Spacer(GlanceModifier.width(12.dp))
-                if (cover.isNotBlank()) {
-                    Image(
-                        provider = ImageProvider(Uri.parse(cover)),
-                        contentDescription = "Game cover",
-                        modifier = GlanceModifier.size(if (design == 0) 92.dp else 72.dp).cornerRadius(22.dp)
-                    )
-                } else {
-                    Box(
-                        modifier = GlanceModifier.size(if (design == 0) 92.dp else 72.dp)
-                            .background(ColorProvider(Color.White)).cornerRadius(22.dp)
-                    ) {}
-                }
+                Box(
+                    modifier = GlanceModifier.size(if (design == 0) 92.dp else 72.dp)
+                        .background(ColorProvider(Color.White)).cornerRadius(22.dp)
+                ) {}
             }
         }
     }
