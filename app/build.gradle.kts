@@ -6,12 +6,12 @@ plugins {
 
 android {
     namespace = "com.widsign.app"
-    compileSdk = 23
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.widsign.app"
         minSdk = 26
-        targetSdk = 23
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
     }
